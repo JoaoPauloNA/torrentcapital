@@ -121,7 +121,10 @@ fn source_bytes(bytes: Vec<u8>) -> Result<AddTorrent<'static>> {
         !bytes.is_empty() && bytes.len() <= 32 * 1024 * 1024,
         "Arquivo .torrent vazio ou maior que 32 MiB."
     );
-    ensure!(bytes[0] == b'd', "O conteúdo não parece um arquivo .torrent.");
+    ensure!(
+        bytes[0] == b'd',
+        "O conteúdo não parece um arquivo .torrent."
+    );
     Ok(AddTorrent::from_bytes(bytes))
 }
 impl Core {

@@ -50,38 +50,61 @@ fn config() -> Result<Config> {
         (None, None) => bail!("Defina TC_API_TOKEN ou TC_API_TOKEN_FILE."),
     };
     let token = token.trim().to_owned();
-    ensure!(token.len() >= 32, "O token precisa ter pelo menos 32 caracteres.");
-    let downloads = PathBuf::from(env("TC_DOWNLOAD_DIR").context("TC_DOWNLOAD_DIR é obrigatória.")?);
+    ensure!(
+        token.len() >= 32,
+        "O token precisa ter pelo menos 32 caracteres."
+    );
+    let downloads =
+        PathBuf::from(env("TC_DOWNLOAD_DIR").context("TC_DOWNLOAD_DIR é obrigatória.")?);
     ensure!(
         downloads.is_absolute() && downloads.is_dir(),
         "TC_DOWNLOAD_DIR deve ser uma pasta absoluta existente."
     );
     let state_dir = PathBuf::from(env("TC_STATE_DIR").context("TC_STATE_DIR é obrigatória.")?);
     ensure!(state_dir.is_absolute(), "TC_STATE_DIR deve ser absoluta.");
-    Ok(Config { listen, token, downloads, state_dir })
+    Ok(Config {
+        listen,
+        token,
+        downloads,
+        state_dir,
+    })
 }
 
 struct ApiError(StatusCode, String);
 impl IntoResponse for ApiError {
     fn into_response(self) -> Response {
-        (self.0, [(header::CONTENT_TYPE, "application/json")], json!({"error": self.1}).to_string())
+        (
+            self.0,
+            [(header::CONTENT_TYPE, "application/json")],
+            json!({"error": self.1}).to_string(),
+        )
             .into_response()
     }
 }
 fn bad(e: impl std::fmt::Display) -> ApiError {
     let text = format!("{e:#}");
-    let code = if text.contains("não encontrado") { StatusCode::NOT_FOUND } else { StatusCode::BAD_REQUEST };
+    let code = if text.contains("não encontrado") {
+        StatusCode::NOT_FOUND
+    } else {
+        StatusCode::BAD_REQUEST
+    };
     ApiError(code, text)
 }
 type Reply = Result<Response, ApiError>;
 fn ok(value: Value) -> Reply {
-    Ok((StatusCode::OK, [(header::CONTENT_TYPE, "application/json")], value.to_string()).into_response())
+    Ok((
+        StatusCode::OK,
+        [(header::CONTENT_TYPE, "application/json")],
+        value.to_string(),
+    )
+        .into_response())
 }
 fn body(bytes: &Bytes) -> Result<Value, ApiError> {
     if bytes.is_empty() {
         return Ok(json!({}));
     }
-    serde_json::from_slice(bytes).map_err(|e| ApiError(StatusCode::BAD_REQUEST, format!("JSON inválido: {e}")))
+    serde_json::from_slice(bytes)
+        .map_err(|e| ApiError(StatusCode::BAD_REQUEST, format!("JSON inválido: {e}")))
 }
 
 fn same(a: &[u8], b: &[u8]) -> bool {
@@ -101,7 +124,10 @@ async fn auth(State(app): State<App>, request: Request, next: Next) -> Response 
     if !same(given.as_bytes(), app.token.as_bytes()) {
         return (
             StatusCode::UNAUTHORIZED,
-            [(header::WWW_AUTHENTICATE, "Bearer"), (header::CONTENT_TYPE, "application/json")],
+            [
+                (header::WWW_AUTHENTICATE, "Bearer"),
+                (header::CONTENT_TYPE, "application/json"),
+            ],
             json!({"error": "Token ausente ou inválido."}).to_string(),
         )
             .into_response();
@@ -116,7 +142,10 @@ async fn list(State(app): State<App>) -> Reply {
     ok(app.core.snapshot().await.map_err(bad)?)
 }
 async fn inspect(State(app): State<App>, headers: HeaderMap, bytes: Bytes) -> Reply {
-    let kind = headers.get(header::CONTENT_TYPE).and_then(|v| v.to_str().ok()).unwrap_or("");
+    let kind = headers
+        .get(header::CONTENT_TYPE)
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("");
     let result = if kind.starts_with("application/x-bittorrent") {
         let add = source_bytes(bytes.to_vec()).map_err(bad)?;
         app.core.inspect_source(add).await
@@ -128,7 +157,10 @@ async fn inspect(State(app): State<App>, headers: HeaderMap, bytes: Bytes) -> Re
         }
         app.core.inspect(magnet).await
     } else {
-        return Err(ApiError(StatusCode::UNSUPPORTED_MEDIA_TYPE, "Use application/json (magnet) ou application/x-bittorrent (.torrent).".into()));
+        return Err(ApiError(
+            StatusCode::UNSUPPORTED_MEDIA_TYPE,
+            "Use application/json (magnet) ou application/x-bittorrent (.torrent).".into(),
+        ));
     };
     ok(result.map_err(bad)?)
 }
@@ -177,7 +209,10 @@ async fn settings_put(State(app): State<App>, bytes: Bytes) -> Reply {
         "download_kib": value.get("download_kib").cloned().unwrap_or(json!(current.download_kib)),
         "upload_kib": 0,
     });
-    app.core.command(json!({"op": "settings", "settings": merged})).await.map_err(bad)?;
+    app.core
+        .command(json!({"op": "settings", "settings": merged}))
+        .await
+        .map_err(bad)?;
     ok(json!({}))
 }
 
@@ -200,7 +235,10 @@ fn router(app: App) -> Router {
 async fn run() -> Result<()> {
     let config = config()?;
     if let Some(filter) = env("TC_LOG") {
-        let _ = tracing_subscriber::fmt().with_env_filter(filter).with_writer(std::io::stderr).try_init();
+        let _ = tracing_subscriber::fmt()
+            .with_env_filter(filter)
+            .with_writer(std::io::stderr)
+            .try_init();
     }
     std::fs::create_dir_all(&config.state_dir).context("Não foi possível criar TC_STATE_DIR.")?;
     let downloads = config.downloads.to_string_lossy().into_owned();
@@ -210,16 +248,27 @@ async fn run() -> Result<()> {
     let stale: Settings = serde_json::from_value(snapshot["settings"].clone())?;
     if stale.destination != downloads || stale.upload_kib != 0 {
         let fixed = json!({"destination": downloads, "max_active": stale.max_active, "download_kib": stale.download_kib, "upload_kib": 0});
-        core.command(json!({"op": "settings", "settings": fixed})).await?;
+        core.command(json!({"op": "settings", "settings": fixed}))
+            .await?;
     }
-    let app = App { core: core.clone(), token: config.token.as_str().into(), downloads: downloads.as_str().into() };
+    let app = App {
+        core: core.clone(),
+        token: config.token.as_str().into(),
+        downloads: downloads.as_str().into(),
+    };
     let listener = tokio::net::TcpListener::bind(config.listen)
         .await
         .with_context(|| format!("Não foi possível escutar em {}.", config.listen))?;
-    eprintln!("torrentcapitald {} escutando em {} (só baixa, sem upload)", env!("CARGO_PKG_VERSION"), config.listen);
+    eprintln!(
+        "torrentcapitald {} escutando em {} (só baixa, sem upload)",
+        env!("CARGO_PKG_VERSION"),
+        config.listen
+    );
     axum::serve(listener, router(app))
         .with_graceful_shutdown(async {
-            let mut term = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate()).expect("SIGTERM");
+            let mut term =
+                tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())
+                    .expect("SIGTERM");
             tokio::select! {
                 _ = tokio::signal::ctrl_c() => {}
                 _ = term.recv() => {}
@@ -231,7 +280,11 @@ async fn run() -> Result<()> {
 }
 
 pub fn main() -> std::process::ExitCode {
-    let runtime = match tokio::runtime::Builder::new_multi_thread().worker_threads(2).enable_all().build() {
+    let runtime = match tokio::runtime::Builder::new_multi_thread()
+        .worker_threads(2)
+        .enable_all()
+        .build()
+    {
         Ok(r) => r,
         Err(e) => {
             eprintln!("erro: {e}");
