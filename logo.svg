@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>TorrentCapital Logo</title>
+  <desc>Logo vetorial do TorrentCapital — cliente nativo de BitTorrent para macOS em estilo Liquid Glass.</desc>
+  <defs>
+    <!-- Squircle Geometry Clip (Apple HIG 840x840) -->
+    <clipPath id="squircle-clip">
+      <path d="M 332,92 L 692,92 C 840,92 932,184 932,332 L 932,692 C 932,840 840,932 692,932 L 332,932 C 184,932 92,840 92,692 L 92,332 C 92,184 184,92 332,92 Z"/>
+    </clipPath>
+
+    <!-- Tidal Flow Curtain Lower Clip -->
+    <clipPath id="tide-curtain-clip">
+      <path d="M 112,592 C 176,568 228,488 292,488 C 362,488 434,622 512,622 C 590,622 662,488 732,488 C 796,488 848,568 912,592 L 912,730 C 852,756 790,732 734,686 C 682,644 636,640 588,694 C 554,732 532,760 512,760 C 492,760 470,732 436,694 C 388,640 342,644 290,686 C 234,732 172,756 112,730 Z"/>
+    </clipPath>
+
+    <!-- Squircle Base Abyssal Ocean Glass Gradients -->
+    <linearGradient id="bg-abyss" x1="180" y1="92" x2="844" y2="932" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#093F42"/>
+      <stop offset="30%" stop-color="#04242A"/>
+      <stop offset="68%" stop-color="#021319"/>
+      <stop offset="100%" stop-color="#062B36"/>
+    </linearGradient>
+
+    <radialGradient id="bg-core-depth" cx="512" cy="480" r="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A3A40" stop-opacity="0.54"/>
+      <stop offset="55%" stop-color="#031A21" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#010A0F" stop-opacity="0.92"/>
+    </radialGradient>
+
+    <!-- Internal Glass Corner Caustics (Tide Seafoam & Deep Aqua) -->
+    <radialGradient id="caustic-top-left" cx="170" cy="150" r="290" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4CFCD4" stop-opacity="0.34"/>
+      <stop offset="52%" stop-color="#0F8B82" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#04242A" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="caustic-bottom-left" cx="145" cy="870" r="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1CEAC8" stop-opacity="0.48"/>
+      <stop offset="42%" stop-color="#0D7E76" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#031A21" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="caustic-bottom-right" cx="872" cy="865" r="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00B8FF" stop-opacity="0.50"/>
+      <stop offset="44%" stop-color="#0369A1" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#031A21" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Top Glass Dome Specular -->
+    <linearGradient id="glass-dome-grad" x1="480" y1="92" x2="520" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B8FFF0" stop-opacity="0.34"/>
+      <stop offset="28%" stop-color="#4EDBC2" stop-opacity="0.14"/>
+      <stop offset="72%" stop-color="#0E7C7B" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#04242A" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="top-crescent-gloss" x1="512" y1="100" x2="512" y2="195" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E4FFF8" stop-opacity="0.58"/>
+      <stop offset="45%" stop-color="#60E8CE" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0F8A82" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Volumetric Glass Rim & Bevel Stroke Gradients -->
+    <linearGradient id="rim-outer-grad" x1="120" y1="100" x2="900" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6EFCE0"/>
+      <stop offset="26%" stop-color="#22D3B8"/>
+      <stop offset="54%" stop-color="#0E8884"/>
+      <stop offset="82%" stop-color="#0891B2"/>
+      <stop offset="100%" stop-color="#38D4FF"/>
+    </linearGradient>
+
+    <linearGradient id="rim-inner-grad" x1="140" y1="96" x2="884" y2="928" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C8FFF2" stop-opacity="0.92"/>
+      <stop offset="28%" stop-color="#38E8CA" stop-opacity="0.66"/>
+      <stop offset="56%" stop-color="#0D7A74" stop-opacity="0.40"/>
+      <stop offset="82%" stop-color="#0EA5C8" stop-opacity="0.56"/>
+      <stop offset="100%" stop-color="#70E8FF" stop-opacity="0.82"/>
+    </linearGradient>
+
+    <linearGradient id="rim-bottom-aqua" x1="100" y1="924" x2="760" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#58FFE0" stop-opacity="0.92"/>
+      <stop offset="36%" stop-color="#14C8B4" stop-opacity="0.72"/>
+      <stop offset="76%" stop-color="#0884A8" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#38D4FF" stop-opacity="0.58"/>
+    </linearGradient>
+
+    <!-- Ambient Tidal Glows -->
+    <radialGradient id="tide-ambient-left" cx="292" cy="545" r="215" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22F5C8" stop-opacity="0.34"/>
+      <stop offset="52%" stop-color="#0D8C82" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#031A21" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="tide-ambient-center" cx="512" cy="642" r="235" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38F8FF" stop-opacity="0.42"/>
+      <stop offset="48%" stop-color="#0EA5A0" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#031A21" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="tide-ambient-right" cx="732" cy="545" r="215" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1EDBFF" stop-opacity="0.34"/>
+      <stop offset="52%" stop-color="#0A7C9E" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#031A21" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Hero Download Arrow Halos & Volumetric Gradients -->
+    <radialGradient id="arrow-halo-outer" cx="512" cy="382" r="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#48FFE0" stop-opacity="0.32"/>
+      <stop offset="48%" stop-color="#0FB8B0" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#031A21" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="arrow-halo-inner" cx="512" cy="396" r="126" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C8FFF4" stop-opacity="0.46"/>
+      <stop offset="55%" stop-color="#2CE8D8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#04242A" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="arrow-depth-bevel" x1="512" y1="254" x2="512" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1AC8B8" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#0090C8" stop-opacity="0.72"/>
+    </linearGradient>
+
+    <linearGradient id="arrow-body-grad" x1="512" y1="248" x2="512" y2="528" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="44%" stop-color="#E4FFF8"/>
+      <stop offset="80%" stop-color="#9EFCEB"/>
+      <stop offset="100%" stop-color="#5CF4E8"/>
+    </linearGradient>
+
+    <linearGradient id="arrow-top-sheen" x1="512" y1="248" x2="512" y2="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.88"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Cascading Curtain & Vertical Stream Gradients -->
+    <linearGradient id="curtain-horiz-grad" x1="112" y1="580" x2="912" y2="580" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="20%" stop-color="#22F5C8"/>
+      <stop offset="38%" stop-color="#0EA5A0"/>
+      <stop offset="50%" stop-color="#38F8FF"/>
+      <stop offset="64%" stop-color="#0EA5C8"/>
+      <stop offset="82%" stop-color="#2AE8C8"/>
+      <stop offset="100%" stop-color="#00B8FF"/>
+    </linearGradient>
+
+    <linearGradient id="curtain-fade-v" x1="512" y1="490" x2="512" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.68"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="86%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="stream-emerald-v" x1="0" y1="485" x2="0" y2="735" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#52FFE0" stop-opacity="0.66"/>
+      <stop offset="55%" stop-color="#14C8AE" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#087C78" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="stream-teal-v" x1="0" y1="520" x2="0" y2="745" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38E8F0" stop-opacity="0.64"/>
+      <stop offset="55%" stop-color="#0E98B0" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#04526E" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="stream-cyan-v" x1="0" y1="580" x2="0" y2="764" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#78FFFF" stop-opacity="0.78"/>
+      <stop offset="56%" stop-color="#18D4FF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- 3D Tidal Wave Ribbon Gradients -->
+    <linearGradient id="ribbon-back-swell" x1="112" y1="560" x2="912" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D9488" stop-opacity="0.46"/>
+      <stop offset="22%" stop-color="#22E5C0" stop-opacity="0.62"/>
+      <stop offset="50%" stop-color="#00D8FF" stop-opacity="0.68"/>
+      <stop offset="78%" stop-color="#18D8D0" stop-opacity="0.60"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0.44"/>
+    </linearGradient>
+
+    <linearGradient id="ribbon-main-grad" x1="112" y1="560" x2="912" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#18D8B4"/>
+      <stop offset="18%" stop-color="#4CFCE0"/>
+      <stop offset="32%" stop-color="#22DFC8"/>
+      <stop offset="44%" stop-color="#38EFFF"/>
+      <stop offset="50%" stop-color="#80FFFF"/>
+      <stop offset="56%" stop-color="#38EFFF"/>
+      <stop offset="68%" stop-color="#1ED4D8"/>
+      <stop offset="82%" stop-color="#48F8DA"/>
+      <stop offset="100%" stop-color="#00B8F5"/>
+    </linearGradient>
+
+    <linearGradient id="ribbon-vertical-sheen" x1="512" y1="485" x2="512" y2="715" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E4FFF9" stop-opacity="0.62"/>
+      <stop offset="34%" stop-color="#80FCE8" stop-opacity="0.22"/>
+      <stop offset="70%" stop-color="#0EA5A0" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#78FFFF" stop-opacity="0.44"/>
+    </linearGradient>
+
+    <linearGradient id="ribbon-spine-bloom" x1="112" y1="550" x2="912" y2="550" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2AE8C8"/>
+      <stop offset="24%" stop-color="#78FFE8"/>
+      <stop offset="50%" stop-color="#9EFFFF"/>
+      <stop offset="76%" stop-color="#70FAFF"/>
+      <stop offset="100%" stop-color="#18C8FF"/>
+    </linearGradient>
+
+    <linearGradient id="ribbon-spine-core" x1="112" y1="550" x2="912" y2="550" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A6FFF0"/>
+      <stop offset="24%" stop-color="#ECFFFB"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="76%" stop-color="#E4FFFF"/>
+      <stop offset="100%" stop-color="#96EEFF"/>
+    </linearGradient>
+
+    <linearGradient id="ribbon-belly-glow" x1="250" y1="620" x2="774" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22F5C8" stop-opacity="0.28"/>
+      <stop offset="32%" stop-color="#38E8F0" stop-opacity="0.54"/>
+      <stop offset="50%" stop-color="#9EFFFF" stop-opacity="0.94"/>
+      <stop offset="68%" stop-color="#38E8F0" stop-opacity="0.54"/>
+      <stop offset="100%" stop-color="#18D4FF" stop-opacity="0.28"/>
+    </linearGradient>
+
+    <radialGradient id="valley-caustic" cx="512" cy="642" r="135" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C8FFFF" stop-opacity="0.54"/>
+      <stop offset="50%" stop-color="#38F2E8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0E8884" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Soft Layered External Shadow (Pure Vector, Transparent Margin Preserved) -->
+  <g id="drop-shadow">
+    <path d="M 332,114 L 692,114 C 840,114 932,206 932,354 L 932,714 C 932,862 840,954 692,954 L 332,954 C 184,954 92,862 92,714 L 92,354 C 92,206 184,114 332,114 Z" fill="#011216" fill-opacity="0.06"/>
+    <path d="M 332,106 L 692,106 C 840,106 932,198 932,346 L 932,706 C 932,854 840,946 692,946 L 332,946 C 184,946 92,854 92,706 L 92,346 C 92,198 184,106 332,106 Z" fill="#01161C" fill-opacity="0.12"/>
+    <path d="M 332,100 L 692,100 C 840,100 932,192 932,340 L 932,700 C 932,848 840,940 692,940 L 332,940 C 184,940 92,848 92,700 L 92,340 C 92,192 184,100 332,100 Z" fill="#021B22" fill-opacity="0.20"/>
+  </g>
+
+  <!-- Volumetric Abyssal-Teal Liquid Glass Squircle Base -->
+  <g id="glass-squircle-base" clip-path="url(#squircle-clip)">
+    <rect x="92" y="92" width="840" height="840" fill="url(#bg-abyss)"/>
+    <rect x="92" y="92" width="840" height="840" fill="url(#bg-core-depth)"/>
+
+    <!-- Internal Glass Corner Caustics -->
+    <rect x="92" y="92" width="840" height="840" fill="url(#caustic-top-left)"/>
+    <rect x="92" y="92" width="840" height="840" fill="url(#caustic-bottom-left)"/>
+    <rect x="92" y="92" width="840" height="840" fill="url(#caustic-bottom-right)"/>
+
+    <!-- Subtle Concentric Tide Ripples (Signature App Motif) -->
+    <circle cx="512" cy="436" r="248" fill="none" stroke="#8CFCE8" stroke-opacity="0.06" stroke-width="2"/>
+    <circle cx="512" cy="436" r="338" fill="none" stroke="#8CFCE8" stroke-opacity="0.045" stroke-width="2"/>
+
+    <!-- Ambient Tidal Glows -->
+    <circle cx="292" cy="545" r="215" fill="url(#tide-ambient-left)"/>
+    <circle cx="512" cy="642" r="235" fill="url(#tide-ambient-center)"/>
+    <circle cx="732" cy="545" r="215" fill="url(#tide-ambient-right)"/>
+
+    <!-- Cascading Tidal Light Curtains & Vertical Data Streams -->
+    <g id="tidal-curtains" clip-path="url(#tide-curtain-clip)">
+      <rect x="112" y="484" width="800" height="280" fill="url(#curtain-horiz-grad)" fill-opacity="0.44"/>
+      <rect x="112" y="510" width="800" height="254" fill="url(#curtain-fade-v)" fill-opacity="0.30"/>
+
+      <!-- Left Swell Seafoam Streams -->
+      <path d="M 142,576 L 178,552 L 178,732 L 142,732 Z" fill="url(#stream-emerald-v)" fill-opacity="0.62"/>
+      <path d="M 188,542 L 230,508 L 230,718 L 188,718 Z" fill="url(#stream-emerald-v)" fill-opacity="0.80"/>
+      <path d="M 242,498 L 278,488 L 278,694 L 242,694 Z" fill="url(#stream-emerald-v)" fill-opacity="0.64"/>
+      <path d="M 290,488 L 326,506 L 326,680 L 290,680 Z" fill="url(#stream-teal-v)" fill-opacity="0.56"/>
+
+      <!-- Central Converging Torrent Streams -->
+      <path d="M 340,518 L 376,546 L 376,682 L 340,682 Z" fill="url(#stream-teal-v)" fill-opacity="0.72"/>
+      <path d="M 390,554 L 426,584 L 426,706 L 390,706 Z" fill="url(#stream-teal-v)" fill-opacity="0.82"/>
+      <path d="M 442,596 L 478,616 L 478,742 L 442,742 Z" fill="url(#stream-cyan-v)" fill-opacity="0.78"/>
+      <path d="M 488,618 L 536,618 L 536,762 L 488,762 Z" fill="url(#stream-cyan-v)" fill-opacity="0.92"/>
+      <path d="M 546,616 L 582,596 L 582,742 L 546,742 Z" fill="url(#stream-cyan-v)" fill-opacity="0.78"/>
+      <path d="M 598,584 L 634,554 L 634,706 L 598,706 Z" fill="url(#stream-teal-v)" fill-opacity="0.82"/>
+      <path d="M 648,546 L 684,518 L 684,682 L 648,682 Z" fill="url(#stream-teal-v)" fill-opacity="0.72"/>
+
+      <!-- Right Swell Aqua Streams -->
+      <path d="M 698,506 L 734,488 L 734,680 L 698,680 Z" fill="url(#stream-teal-v)" fill-opacity="0.58"/>
+      <path d="M 746,488 L 782,498 L 782,694 L 746,694 Z" fill="url(#stream-emerald-v)" fill-opacity="0.68"/>
+      <path d="M 794,508 L 836,542 L 836,718 L 794,718 Z" fill="url(#stream-emerald-v)" fill-opacity="0.80"/>
+      <path d="M 846,552 L 882,576 L 882,732 L 846,732 Z" fill="url(#stream-emerald-v)" fill-opacity="0.60"/>
+    </g>
+
+    <!-- 3D-Folded Luminous Oceanic Tidal Ribbon -->
+    <g id="tidal-wave-ribbon">
+      <!-- Back 3D Fold Shadow Wing (Organic Flowing Arch) -->
+      <path d="M 118,592 C 182,566 232,498 294,498 C 364,498 436,630 512,630 C 588,630 660,498 730,498 C 792,498 842,566 906,592 C 844,580 784,562 728,562 C 656,562 586,718 512,718 C 438,718 368,562 296,562 C 240,562 180,580 118,592 Z"
+            fill="url(#ribbon-back-swell)" fill-opacity="0.74"/>
+
+      <!-- Main 3D Tidal Ribbon Body (Sculpted Organic Arch Under Crests) -->
+      <path id="tide-ribbon-body"
+            d="M 112,592 C 176,568 228,488 292,488 C 362,488 434,622 512,622 C 590,622 662,488 732,488 C 796,488 848,568 912,592 C 846,574 786,548 730,548 C 658,548 588,704 512,704 C 436,704 366,548 294,548 C 238,548 178,574 112,592 Z"
+            fill="url(#ribbon-main-grad)" fill-opacity="0.92"/>
+
+      <!-- Internal Translucent Vertical Sheen -->
+      <path d="M 112,592 C 176,568 228,488 292,488 C 362,488 434,622 512,622 C 590,622 662,488 732,488 C 796,488 848,568 912,592 C 846,574 786,548 730,548 C 658,548 588,704 512,704 C 436,704 366,548 294,548 C 238,548 178,574 112,592 Z"
+            fill="url(#ribbon-vertical-sheen)"/>
+
+      <!-- Central Valley Caustic Reflection from the Download Arrow -->
+      <circle cx="512" cy="642" r="135" fill="url(#valley-caustic)"/>
+
+      <!-- Ribbon Lower Valley Luminous Edge -->
+      <path d="M 278,550 C 356,544 436,704 512,704 C 588,704 668,544 746,550"
+            fill="none" stroke="url(#ribbon-belly-glow)" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- Triple-Layer Luminous Wave Crest Spine Highlight -->
+      <path d="M 112,592 C 176,568 228,488 292,488 C 362,488 434,622 512,622 C 590,622 662,488 732,488 C 796,488 848,568 912,592"
+            fill="none" stroke="url(#ribbon-spine-bloom)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.28"/>
+      <path d="M 112,592 C 176,568 228,488 292,488 C 362,488 434,622 512,622 C 590,622 662,488 732,488 C 796,488 848,568 912,592"
+            fill="none" stroke="url(#ribbon-spine-core)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.78"/>
+      <path d="M 112,592 C 176,568 228,488 292,488 C 362,488 434,622 512,622 C 590,622 662,488 732,488 C 796,488 848,568 912,592"
+            fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.88"/>
+    </g>
+
+    <!-- Hero Radiant Volumetric Download Arrow Above the Tidal Valley -->
+    <g id="download-arrow-hero">
+      <!-- Ambient Luminous Halos -->
+      <circle cx="512" cy="382" r="210" fill="url(#arrow-halo-outer)"/>
+      <circle cx="512" cy="396" r="126" fill="url(#arrow-halo-inner)"/>
+
+      <!-- Soft Volumetric Depth Extrusion -->
+      <path d="M 512,258 C 530.8,258 546,273.2 546,292 L 546,418 L 592,372 C 605.3,358.7 626.7,358.7 640,372 C 653.3,385.3 653.3,406.7 640,420 L 536,524 C 522.7,537.3 501.3,537.3 488,524 L 384,420 C 370.7,406.7 370.7,385.3 384,372 C 397.3,358.7 418.7,358.7 432,372 L 478,418 L 478,292 C 478,273.2 493.2,258 512,258 Z"
+            fill="url(#arrow-depth-bevel)"/>
+
+      <!-- Main Sculpted Luminous Arrow Body -->
+      <path d="M 512,250 C 530.8,250 546,265.2 546,284 L 546,410 L 592,364 C 605.3,350.7 626.7,350.7 640,364 C 653.3,377.3 653.3,398.7 640,412 L 536,516 C 522.7,529.3 501.3,529.3 488,516 L 384,412 C 370.7,398.7 370.7,377.3 384,364 C 397.3,350.7 418.7,350.7 432,364 L 478,410 L 478,284 C 478,265.2 493.2,250 512,250 Z"
+            fill="url(#arrow-body-grad)"/>
+
+      <!-- Inner Top Specular Highlight -->
+      <path d="M 512,254 C 528.6,254 542,267.4 542,284 L 542,414 L 594.8,361.2 C 606.5,349.5 625.5,349.5 637.2,361.2 C 648.9,372.9 648.9,391.9 637.2,403.6 L 533.2,507.6 C 521.5,519.3 502.5,519.3 490.8,507.6 L 386.8,403.6 C 375.1,391.9 375.1,372.9 386.8,361.2 C 398.5,349.5 417.5,349.5 429.2,361.2 L 482,414 L 482,284 C 482,267.4 495.4,254 512,254 Z"
+            fill="url(#arrow-top-sheen)"/>
+
+      <!-- Crisp Crystal Edge Rim -->
+      <path d="M 512,250 C 530.8,250 546,265.2 546,284 L 546,410 L 592,364 C 605.3,350.7 626.7,350.7 640,364 C 653.3,377.3 653.3,398.7 640,412 L 536,516 C 522.7,529.3 501.3,529.3 488,516 L 384,412 C 370.7,398.7 370.7,377.3 384,364 C 397.3,350.7 418.7,350.7 432,364 L 478,410 L 478,284 C 478,265.2 493.2,250 512,250 Z"
+            fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-opacity="0.76"/>
+    </g>
+
+    <!-- Upper Glass Dome Reflection -->
+    <g id="glass-dome-reflections">
+      <path d="M 92,92 L 932,92 L 932,208 C 774,256 620,234 450,252 C 280,270 174,306 92,340 Z" fill="url(#glass-dome-grad)"/>
+      <path d="M 134,196 C 174,126 244,106 334,106 L 690,106 C 782,106 850,128 890,196 C 834,158 764,148 686,148 L 338,148 C 258,148 188,160 134,196 Z" fill="url(#top-crescent-gloss)"/>
+    </g>
+
+    <!-- Inner Glass Bevel & Refraction Grooves -->
+    <g id="glass-inner-bevels">
+      <path d="M 336,112 L 688,112 C 826,112 912,198 912,336 L 912,688 C 912,826 826,912 688,912 L 336,912 C 198,912 112,826 112,688 L 112,336 C 112,198 198,112 336,112 Z" fill="none" stroke="#011216" stroke-width="10" stroke-opacity="0.52"/>
+      <path d="M 334,102 L 690,102 C 834,102 922,190 922,334 L 922,690 C 922,834 834,922 690,922 L 334,922 C 190,922 102,834 102,690 L 102,334 C 102,190 190,102 334,102 Z" fill="none" stroke="url(#rim-inner-grad)" stroke-width="7.5"/>
+      <path d="M 334,102 L 690,102 C 834,102 922,190 922,334" fill="none" stroke="#CCFFF4" stroke-width="3" stroke-opacity="0.60" stroke-linecap="round"/>
+      <path d="M 102,690 C 102,834 190,922 334,922 L 690,922" fill="none" stroke="url(#rim-bottom-aqua)" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Crisp Outer Volumetric Glass Rim -->
+  <path d="M 332,94 L 692,94 C 839,94 930,185 930,332 L 930,692 C 930,839 839,930 692,930 L 332,930 C 185,930 94,839 94,692 L 94,332 C 94,185 185,94 332,94 Z" fill="none" stroke="url(#rim-outer-grad)" stroke-width="4.5"/>
+  <path d="M 332,92 L 692,92 C 840,92 932,184 932,332 L 932,692 C 932,840 840,932 692,932 L 332,932 C 184,932 92,840 92,692 L 92,332 C 92,184 184,92 332,92 Z" fill="none" stroke="#B8FFF2" stroke-width="1.4" stroke-opacity="0.50"/>
+</svg>

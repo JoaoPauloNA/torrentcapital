@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#082d35"/><stop offset="1" stop-color="#116d68"/></linearGradient><linearGradient id="mark" x2="1" y2="1"><stop stop-color="#6edbc0"/><stop offset="1" stop-color="#269c91"/></linearGradient></defs>
+<rect width="1280" height="400" rx="26" fill="url(#bg)"/>
+<g fill="none" stroke="#9ce3d2" opacity=".08"><circle cx="1120" cy="200" r="140"/><circle cx="1120" cy="200" r="220"/><circle cx="1120" cy="200" r="300"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" x="62" y="64" viewBox="0 0 1024 1024" width="112" height="112" fill="none">
+  <title>TorrentCapital Logo</title>
+  <desc>Logo vetorial do TorrentCapital — cliente nativo de BitTorrent para macOS.</desc>
+  <defs>
+    <!-- macOS App Icon soft elevation shadow -->
+    <filter id="iconShadow" x="-10%" y="-8%" width="120%" height="124%">
+      <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#032628" flood-opacity="0.30"/>
+    </filter>
+
+    <!-- Soft sculptural shadow for central medallion -->
+    <filter id="emblemShadow" x="-16%" y="-14%" width="132%" height="136%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#022B2E" flood-opacity="0.30"/>
+    </filter>
+
+    <!-- Subtle lift shadow for the hero download arrow -->
+    <filter id="arrowShadow" x="-20%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#033134" flood-opacity="0.28"/>
+    </filter>
+
+    <!-- Tide surface gradient (deep ocean teal to luminous seafoam) -->
+    <linearGradient id="bgGradient" x1="130" y1="910" x2="894" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#04373B"/>
+      <stop offset="44%" stop-color="#0D6E68"/>
+      <stop offset="80%" stop-color="#2EAD95"/>
+      <stop offset="100%" stop-color="#5FD4B8"/>
+    </linearGradient>
+
+    <!-- Ambient top-right specular glow -->
+    <radialGradient id="topGlow" cx="630" cy="145" r="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C8FFF0" stop-opacity="0.33"/>
+      <stop offset="46%" stop-color="#5CC4A8" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#04373B" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Bottom depth shading -->
+    <radialGradient id="bottomDepth" cx="420" cy="960" r="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#022124" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#022124" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Crisp macOS glass inner rim -->
+    <linearGradient id="rimStroke" x1="512" y1="72" x2="512" y2="952" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.46"/>
+      <stop offset="32%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    </linearGradient>
+
+    <!-- Frosted medallion ring stroke -->
+    <linearGradient id="ringStroke" x1="512" y1="212" x2="512" y2="812" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48"/>
+      <stop offset="52%" stop-color="#B8FFF0" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.36"/>
+    </linearGradient>
+
+    <!-- Frosted medallion subtle glass fill -->
+    <linearGradient id="medallionFill" x1="512" y1="212" x2="512" y2="812" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.13"/>
+      <stop offset="56%" stop-color="#0A5452" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#042E31" stop-opacity="0.22"/>
+    </linearGradient>
+
+    <!-- Hero downward arrow gradient -->
+    <linearGradient id="arrowGrad" x1="512" y1="280" x2="512" y2="578" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E7FFF9"/>
+    </linearGradient>
+
+    <!-- Back tidal swell gradient -->
+    <linearGradient id="backWaveGrad" x1="230" y1="575" x2="794" y2="812" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#96F5DE" stop-opacity="0.36"/>
+      <stop offset="50%" stop-color="#C8FFF2" stop-opacity="0.54"/>
+      <stop offset="100%" stop-color="#6CDCC2" stop-opacity="0.30"/>
+    </linearGradient>
+
+    <!-- Front luminous tidal wave gradient -->
+    <linearGradient id="frontWaveGrad" x1="512" y1="596" x2="512" y2="818" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="54%" stop-color="#ECFFFA"/>
+      <stop offset="100%" stop-color="#B6F4E4"/>
+    </linearGradient>
+
+    <!-- Outer macOS continuous squircle clip -->
+    <clipPath id="squircleClip">
+      <path d="M 312,72 L 712,72 C 866,72 952,158 952,312 L 952,712 C 952,866 866,952 712,952 L 312,952 C 158,952 72,866 72,712 L 72,312 C 72,158 158,72 312,72 Z"/>
+    </clipPath>
+
+    <!-- Inner circular tidal medallion clip -->
+    <clipPath id="medallionClip">
+      <circle cx="512" cy="512" r="300"/>
+    </clipPath>
+  </defs>
+
+  <!-- Outer macOS Squircle -->
+  <g filter="url(#iconShadow)">
+    <path d="M 312,72 L 712,72 C 866,72 952,158 952,312 L 952,712 C 952,866 866,952 712,952 L 312,952 C 158,952 72,866 72,712 L 72,312 C 72,158 158,72 312,72 Z" fill="url(#bgGradient)"/>
+  </g>
+
+  <!-- Surface Lighting & Atmospheric Concentric Ripple -->
+  <g clip-path="url(#squircleClip)">
+    <rect x="72" y="72" width="880" height="880" fill="url(#topGlow)"/>
+    <rect x="72" y="72" width="880" height="880" fill="url(#bottomDepth)"/>
+
+    <!-- Delicate outer concentric ripple (echoing app empty-state calm canvas) -->
+    <circle cx="512" cy="512" r="370" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="2.5"/>
+
+    <!-- Inner specular rim -->
+    <path d="M 312,74 L 712,74 C 864.5,74 950,159.5 950,312 L 950,712 C 950,864.5 864.5,950 712,950 L 312,950 C 159.5,950 74,864.5 74,712 L 74,312 C 74,159.5 159.5,74 312,74 Z"
+          stroke="url(#rimStroke)" stroke-width="4" fill="none"/>
+  </g>
+
+  <!-- Central Sculpted Tidal Medallion -->
+  <g filter="url(#emblemShadow)">
+    <!-- Subtle frosted glass disc -->
+    <circle cx="512" cy="512" r="300" fill="url(#medallionFill)"/>
+
+    <!-- Clipped Layered Ocean Waves inside Medallion -->
+    <g clip-path="url(#medallionClip)">
+      <!-- Back tidal swell (counter-phase depth) -->
+      <path d="M 180,624 C 284,554 396,558 512,624 C 628,690 740,676 844,598 L 844,840 L 180,840 Z"
+            fill="url(#backWaveGrad)"/>
+
+      <!-- Front crisp luminous tidal wave -->
+      <path d="M 180,658 C 292,720 404,714 512,646 C 620,578 732,580 844,648 L 844,840 L 180,840 Z"
+            fill="url(#frontWaveGrad)"/>
+
+      <!-- Specular highlight ridge along front wave crest -->
+      <path d="M 200,668 C 304,720 408,712 512,646 C 616,580 720,580 824,636"
+            stroke="#FFFFFF" stroke-opacity="0.78" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+    </g>
+
+    <!-- Crisp medallion glass rim -->
+    <circle cx="512" cy="512" r="300" stroke="url(#ringStroke)" stroke-width="5.5" fill="none"/>
+
+    <!-- Hero Precision Download Flow Arrow -->
+    <g filter="url(#arrowShadow)">
+      <path d="M 512,286
+               C 530.2,286 545,300.8 545,319
+               L 545,468
+               L 599,414
+               C 611.9,401.1 632.8,401.1 645.7,414
+               C 658.6,426.9 658.6,447.8 645.7,460.7
+               L 535.3,571.1
+               C 522.4,584 501.6,584 488.7,571.1
+               L 378.3,460.7
+               C 365.4,447.8 365.4,426.9 378.3,414
+               C 391.2,401.1 412.1,401.1 425,414
+               L 479,468
+               L 479,319
+               C 479,300.8 493.8,286 512,286 Z"
+            fill="url(#arrowGrad)"/>
+    </g>
+  </g>
+</svg>
+
+<text x="190" y="137" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="56" font-weight="650">TorrentCapital</text>
+<text x="78" y="221" fill="#d6efe9" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="27">Seus downloads, sob seu controle.</text>
+<text x="80" y="277" fill="#92c8bf" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="19">Nativo para macOS · SwiftUI + Rust · Código aberto</text>
+<g transform="translate(1020 135)" fill="none" stroke="#b7eee0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M60 0v115m-38-38 38 38 38-38M8 145h104"/></g>
+</svg>

@@ -1,0 +1,28 @@
+[Unit]
+Description=TorrentCapital (motor sem tela, só baixa)
+# Ajuste para a unidade/rede da VPN do container; sem VPN o serviço não deve subir.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=torrentcapital
+Group=torrentcapital
+# TC_API_LISTEN, TC_DOWNLOAD_DIR, TC_STATE_DIR, TC_API_TOKEN_FILE (token fica em arquivo 0600, nunca no repositório)
+EnvironmentFile=/etc/torrentcapital/env
+ExecStart=/usr/local/bin/torrentcapitald
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6
+ReadWritePaths=/mnt/hd2tb/downloads /var/lib/torrentcapital
+
+[Install]
+WantedBy=multi-user.target

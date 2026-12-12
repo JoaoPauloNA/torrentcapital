@@ -1,0 +1,9 @@
+.DS_Store
+.build/
+engine/target/
+dist/
+*.xcuserstate
+.swiftpm/
+
+__pycache__/
+*.pyc

@@ -1,0 +1,6 @@
+TorrentCapital
+Copyright 2026 JoaoPauloNA and TorrentCapital contributors.
+
+Licensed under the Apache License, Version 2.0.
+This application uses librqbit (Apache-2.0), Sparkle (MIT) and their dependencies.
+See THIRD_PARTY.md for attribution and dependency license information.

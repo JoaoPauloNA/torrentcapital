@@ -1,0 +1,66 @@
+name: verificar e publicar
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: torrentcapital-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  macos:
+    runs-on: macos-26
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar Rust
+        run: rustup update stable --no-self-update && rustup default stable && rustup component add rustfmt
+      - name: Configurar versão
+        env:
+          TAG: ${{ github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
+        run: |
+          if [[ "$REF_TYPE" == tag ]]; then
+            [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+            VERSION="${TAG#v}"
+            BUILD="$(python3 -c 'import sys; a,b,c=map(int,sys.argv[1].split(".")); assert b<1000 and c<1000; print(a*1000000+b*1000+c)' "$VERSION")"
+            echo "TORRENTCAPITAL_VERSION=$VERSION" >> "$GITHUB_ENV"
+            echo "TORRENTCAPITAL_BUILD=$BUILD" >> "$GITHUB_ENV"
+          fi
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/Library/Caches/TorrentCapitalBuild/rust
+          key: ${{ runner.os }}-${{ runner.arch }}-rust-${{ hashFiles('engine/Cargo.lock') }}
+      - name: Testar o motor e uma transferência local
+        run: bash scripts/test.sh
+      - name: Compilar o app e o instalador
+        run: |
+          bash scripts/build.sh "$PWD/dist"
+          bash scripts/dmg.sh "$PWD/dist"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TorrentCapital-macOS-arm64
+          path: dist/TorrentCapital.dmg
+          retention-days: 14
+      - name: Assinar a atualização
+        if: github.ref_type == 'tag'
+        env:
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: |
+          test -n "$SPARKLE_PRIVATE_KEY"
+          bash scripts/release.sh "$PWD/dist" "$TORRENTCAPITAL_VERSION"
+      - name: Publicar release e canal de atualização
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" dist/TorrentCapital.dmg dist/update/*.zip dist/update/appcast.xml dist/SHA256SUMS --verify-tag --title "TorrentCapital ${TAG#v}" --notes-file docs/release-notes.md --latest

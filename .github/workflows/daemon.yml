@@ -1,0 +1,74 @@
+name: motor para servidor (Linux)
+on:
+  push:
+    branches: [servidor]
+    tags: ['daemon-v*']
+  pull_request:
+    paths: ['engine/**', 'deploy/**', 'Tests/daemon_smoke.py', '.github/workflows/daemon.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: torrentcapitald-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  linux:
+    # glibc 2.35: roda em Debian 12, Ubuntu 22.04 ou mais novo.
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      FEATURES: --no-default-features --features server,rustls
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar Rust
+        run: rustup update stable --no-self-update && rustup default stable && rustup component add rustfmt
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            engine/target
+          key: linux-rust-${{ hashFiles('engine/Cargo.lock') }}
+      - name: Formato
+        run: cargo fmt --manifest-path engine/Cargo.toml --check
+      - name: Compilar e testar (pode atualizar o Cargo.lock)
+        run: |
+          cargo test --release --manifest-path engine/Cargo.toml $FEATURES
+          cargo build --release --manifest-path engine/Cargo.toml $FEATURES --bin torrentcapitald
+      - name: Guardar Cargo.lock gerado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cargo.lock
+          path: engine/Cargo.lock
+      - name: Exigir Cargo.lock versionado
+        run: git diff --exit-code -- engine/Cargo.lock
+      - name: Teste de fumaça do daemon
+        run: python3 Tests/daemon_smoke.py engine/target/release/torrentcapitald
+      - name: Empacotar
+        run: |
+          set -euo pipefail
+          VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' engine/Cargo.toml | head -1)"
+          if [[ "${GITHUB_REF_TYPE}" == tag ]]; then
+            [[ "${GITHUB_REF_NAME}" == "daemon-v${VERSION}" ]] || { echo "Tag ${GITHUB_REF_NAME} não bate com a versão ${VERSION} do Cargo.toml"; exit 1; }
+          fi
+          NAME="torrentcapitald-${VERSION}-linux-x86_64"
+          mkdir -p "out/$NAME"
+          cp engine/target/release/torrentcapitald deploy/torrentcapitald.service deploy/torrentcapitald.env.example deploy/Dockerfile deploy/README.md "out/$NAME/"
+          tar -C out -czf "out/$NAME.tar.gz" "$NAME"
+          (cd out && sha256sum "$NAME.tar.gz" > "$NAME.tar.gz.sha256")
+          echo "ASSET=out/$NAME.tar.gz" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: torrentcapitald-linux-x86_64
+          path: out/*.tar.gz*
+          retention-days: 14
+      - name: Publicar release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" "$ASSET" "$ASSET.sha256" --verify-tag --title "Motor para servidor ${TAG#daemon-v}" --notes "Daemon torrentcapitald (Linux x86_64). Só baixa, sem upload. Veja deploy/README.md dentro do pacote." --latest=false

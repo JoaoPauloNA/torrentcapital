@@ -1,0 +1,4 @@
+module TorrentCapitalBridge [system] {
+    header "torrentcapital.h"
+    export *
+}
