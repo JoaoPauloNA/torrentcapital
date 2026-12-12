@@ -19,6 +19,7 @@ for bad in ({"TC_API_LISTEN": "0.0.0.0:7878", "TC_API_TOKEN": token},
     p, _ = run(bad)
     p.wait(timeout=20)
     assert p.returncode != 0, f"deveria recusar {bad}"
+    print("recusou:", p.stderr.read().strip())
 
 # 2. servidor de verdade
 s = socket.socket(); s.bind(("127.0.0.1", 0)); port = s.getsockname()[1]; s.close()
@@ -35,6 +36,8 @@ def call(path, method="GET", auth=True, data=None, ctype="application/json"):
 
 try:
     for _ in range(100):
+        if p.poll() is not None:
+            sys.exit(f"daemon encerrou (código {p.returncode}) antes de responder:\n{p.stderr.read()}")
         try: call("/v1/health"); break
         except Exception: time.sleep(0.2)
     assert call("/v1/health", auth=False)[0] == 401
