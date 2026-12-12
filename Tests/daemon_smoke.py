@@ -5,12 +5,14 @@ import json, os, socket, subprocess, sys, tempfile, time, urllib.error, urllib.r
 binary = sys.argv[1]
 token = "t" * 40
 
+_tmp = tempfile.TemporaryDirectory()  # vive até o fim do script
+
 def run(env_extra):
-    with tempfile.TemporaryDirectory() as d:
-        dl, st = os.path.join(d, "dl"), os.path.join(d, "st")
-        os.mkdir(dl)
-        env = {"TC_DOWNLOAD_DIR": dl, "TC_STATE_DIR": st, "PATH": os.environ["PATH"], **env_extra}
-        return subprocess.Popen([binary], env=env, stderr=subprocess.PIPE, text=True), dl
+    d = tempfile.mkdtemp(dir=_tmp.name)
+    dl, st = os.path.join(d, "dl"), os.path.join(d, "st")
+    os.mkdir(dl)
+    env = {"TC_DOWNLOAD_DIR": dl, "TC_STATE_DIR": st, "PATH": os.environ["PATH"], **env_extra}
+    return subprocess.Popen([binary], env=env, stderr=subprocess.PIPE, text=True), dl
 
 # 1. recusas de configuração
 for bad in ({"TC_API_LISTEN": "0.0.0.0:7878", "TC_API_TOKEN": token},
