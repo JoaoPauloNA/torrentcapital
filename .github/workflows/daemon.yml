@@ -31,8 +31,8 @@ jobs:
             ~/.cargo/git
             engine/target
           key: linux-rust-${{ hashFiles('engine/Cargo.lock') }}
-      - name: Formato
-        run: cargo fmt --manifest-path engine/Cargo.toml --check
+      - name: Formatar (aplica rustfmt; o patch sai como artefato)
+        run: cargo fmt --manifest-path engine/Cargo.toml
       - name: Compilar e testar (pode atualizar o Cargo.lock)
         run: |
           cargo test --release --manifest-path engine/Cargo.toml $FEATURES
@@ -43,8 +43,16 @@ jobs:
         with:
           name: Cargo.lock
           path: engine/Cargo.lock
-      - name: Exigir Cargo.lock versionado
-        run: git diff --exit-code -- engine/Cargo.lock
+      - name: Patch de formatação e lock
+        if: always()
+        run: git diff -- engine > fix.patch; wc -c fix.patch
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fix-patch
+          path: fix.patch
+      - name: Exigir código formatado e Cargo.lock versionados
+        run: git diff --exit-code -- engine
       - name: Teste de fumaça do daemon
         run: python3 Tests/daemon_smoke.py engine/target/release/torrentcapitald
       - name: Empacotar
